@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard</title>
+  <style>
+    :root {
+      --bg: #121212;
+      --card: #1f1f1f;
+      --accent: #03dac6;
+      --muted: #bdbdbd;
+      --text: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(90deg, rgba(3,218,198,0.06), rgba(255,255,255,0));
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 16px;
+      font-size: 0.95rem;
+    }
+    nav a:hover { color: var(--accent); }
+
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      margin: 32px auto;
+      padding: 0 16px;
+      box-sizing: border-box;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    }
+
+    .welcome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .welcome h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 8px;
+    }
+
+    .menu {
+      margin-top: 18px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .menu a {
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .menu a:hover { background: rgba(3,218,198,0.12); color: #000; }
+
+    footer {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      .welcome h1 { font-size: 1.2rem; }
+      nav a { margin-left: 8px; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">MeuSite</div>
+    <nav>
+      <a href="index.html">Sair</a>
+      <a href="cadastro.html">Cadastro</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="welcome">
+        <div>
+          <h1 id="welcomeTitle">Bem-vindo!</h1>
+          <div class="small" id="welcomeSub">Painel principal do sistema</div>
+        </div>
+        <div id="userInfo" style="text-align:right;">
+        </div>
+      </div>
+
+      <div class="menu" role="navigation" aria-label="Menu do painel">
+        <a href="#resumo">Resumo</a>
+        <a href="#estatisticas">Estatísticas</a>
+        <a href="#configuracoes">Configurações</a>
+        <a href="#ajuda">Ajuda</a>
+      </div>
+
+      <div id="resumo" style="margin-top:20px;">
+        <h3>Resumo rápido</h3>
+        <p class="small">Aqui você pode colocar informações importantes após o login, atalhos e indicadores.</p>
+      </div>
+
+      <footer>
+        Versão 1.1.0 — Painel simples criado para demonstração
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    const usuarioSalvo = localStorage.getItem('usuario') || localStorage.getItem('username');
+
+    const welcomeTitle = document.getElementById('welcomeTitle');
+    const welcomeSub = document.getElementById('welcomeSub');
+    const userInfo = document.getElementById('userInfo');
+
+    if (usuarioSalvo) {
+      welcomeTitle.textContent = `Bem-vindo, ${usuarioSalvo}!`;
+      welcomeSub.textContent = 'Você está autenticado no painel.';
+      userInfo.innerHTML = `<div class="small">Logado como:<br><strong>${usuarioSalvo}</strong></div>`;
+    } else {
+      welcomeTitle.textContent = 'Bem-vindo!';
+      welcomeSub.textContent = 'Nenhum usuário autenticado. Faça login para ver conteúdo personalizado.';
+      userInfo.innerHTML = `<a href="index.html" style="color:var(--accent); font-weight:700; text-decoration:none;">Voltar ao login</a>`;
+    }
+
+  </script>
+</body>
+</html>
